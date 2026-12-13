@@ -1,0 +1,70 @@
+    1  cd work
+    2  ls
+    3  cd learner
+    4  ls
+    5  cp data\.env.example .env
+    6  ls
+    7  .env.example .env
+    8  cp .env.example .env
+    9  ls
+   10  printf ".env\n.venv/\n__pycache__/\n*.pyc\n" > .gitignore
+   11  cat .gitignore
+   12  mkdir mp2-mini-rag
+   13  mv corpus data mp2_rag_starter.py mp2_rag.py requirements.txt .env .env.example .gitignore MP2_Brief.md MP2_FAQ.md README.md Readme_Nilakantheswar.md mp2-mini-rag/
+   14  cd mp2-mini-rag
+   15  ls
+   16  cd ~/learner 
+   17  python -m venv .venv && source .venv/bin/activate 
+   18  cd mp2-mini-rag
+   19  pip install -r requirements.txt
+   20  cd ..
+   21  rm -rf ~/learner/.venv
+   22  cd ~/learner/mp2-mini-rag
+   23  python -c "from importlib.metadata import version as v; print(v('openai'), v('qdrant-client'), v('python-dotenv'))"
+   24  env | grep -iE "openai|qdrant" | cut -d= -f1
+   25  source .env
+   26  env | grep -iE "openai|qdrant" | cut -d= -f1
+   27  echo $QDRANT_URL
+   28  echo ${OPENAI_API_KEY:0:7}
+   29  python -m venv
+   30  ### Credential test (verbatim from the Brief)
+   31  python -c "from openai import OpenAI; print(OpenAI().models.list().data[0].id)"
+   32  echo $OPENAI_MODELS
+   33  python -c "from openai import OpenAI; print(len(OpenAI().embeddings.create(model='text-embedding-3-small', input='hello').data[0].embedding))"
+   34  grep -n "OPENAI" .env
+   35  python -c "from openai import OpenAI; print(len(OpenAI().embeddings.create(model='text-embedding-3-small', input='hello').data[0].embedding))"
+   36  cd ~/learner/mp2-mini-rag
+   37  echo ${OPENAI_API_KEY:0:8} ${OPENAI_BASE_URL}
+   38  python -c "from openai import OpenAI; print(len(OpenAI().embeddings.create(model='text-embedding-3-small', input='hello').data[0].embedding))"
+   39  cd ~/learner
+   40  mkdir mp2-mini-rag-v2 && cd mp2-mini-rag-v2
+   41  cp -r ../mp2-mini-rag/{corpus,data,mp2_rag.py,mp2_rag_starter.py,requirements.txt,.env,.gitignore,MP2_FAQ.md,Readme_Nilakantheswar.md} .
+   42  ls
+   43  ls -a
+   44  pip install --user virtualenv
+   45  python -m virtualenv .venv
+   46  source .venv/bin/activate
+   47  pip install -r requirements.txt
+   48  python -c "from openai import OpenAI; print(len(OpenAI().embeddings.create(model='text-embedding-3-small', input='hello').data[0].embedding))"
+   49  source .env
+   50  grep -n "c#" .env
+   51  source .env
+   52  echo ${OPENAI_API_KEY:0:8}
+   53  python -c "from openai import OpenAI; print(len(OpenAI().embeddings.create(model='text-embedding-3-small', input='hello').data[0].embedding))"
+   54  source .env
+   55  python -c "from openai import OpenAI; print(len(OpenAI().embeddings.create(model='text-embedding-3-small', input='hello').data[0].embedding))"
+   56  source .env
+   57  python -c "from openai import OpenAI; print(len(OpenAI().embeddings.create(model='text-embedding-3-small', input='hello').data[0].embedding))"
+   58  echo ${OPENAI_API_KEY:0:3} $OPENAI_BASE_URL    # expect: sk- https://api.openai.com/v1
+   59  python -c "from openai import OpenAI; print(len(OpenAI().embeddings.create(model='text-embedding-3-small', input='hello').data[0].embedding))"   # expect 1536
+   60  python -c "from openai import OpenAI; r=OpenAI().chat.completions.create(model='gpt-4o-mini', messages=[{'role':'user','content':'Say OK'}]); print(r.choices[0].message.content)"   # expect OK
+   61  python -c "from qdrant_client import QdrantClient; import os; print(QdrantClient(url=os.environ['QDRANT_URL'], api_key=os.environ.get('QDRANT_API_KEY')).get_collections())"
+   62  python -c "from openai import OpenAI; print(OpenAI().models.list().data[0].id)"
+   63  python -c "from qdrant_client import QdrantClient; import os; print(QdrantClient(url=os.environ['QDRANT_URL'], api_key=os.environ.get('QDRANT_API_KEY')).get_collections())"   # list collections in my cluster
+   64  python -c "import mp2_rag as m; d=m.load_corpus(m.CORPUS_DIR); print(len(d)); [print(x['source'], '|', x['title'], '|', len(x['text']), 'chars') for x in d]"   # count, then one line per story
+   65  head -n 30 corpus/01_red_headed_league.txt
+   66  grep -c "^$" corpus/01_red_headed_league.txt                  # how many blank lines (paragraph separators)
+   67  awk 'length($0)>0 && length($0)<60' corpus/*.txt              # short non-empty lines: candidate section headers
+   68  history > ~/learner/mp2-mini-rag-v2/docs/bash_history_2026-12-13.txt   # this terminal's commands, numbered, into a file
+   69  mkdir -p docs
+   70  history > docs/bash_history_2026-12-13.txt
