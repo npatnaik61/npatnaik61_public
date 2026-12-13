@@ -5,14 +5,39 @@
       Q: Who was the assistant working at Jabez Wilson's pawnshop, and what was his real identity?
       Cited: 01_red_headed_league.txt
       Expected: 01_red_headed_league.txt
-      Facts matched: 2/5
-      Latency: 3472ms
+      Facts matched: 1/5
+      Latency: 2151ms
 
   ✓ q2_speckled_band_murder_weapon
       Q: What killed Julia Stoner at Stoke Moran, and how was the method discovered?
       Cited: 02_speckled_band.txt
       Expected: 02_speckled_band.txt
       Facts matched: 4/6
-      Latency: 2094ms
+      Latency: 2100ms
 
   Source-match: 2/2
+
+  Validating 3 questions from learner_questions.jsonl…
+
+  ✓ q3_scandal_bohemia_marriage
+      Q: Whom did Irene Adler marry?
+      Cited: 05_scandal_in_bohemia.txt
+      Expected: 05_scandal_in_bohemia.txt
+      Facts matched: 1/1
+      Latency: 1599ms
+
+  ✓ q4_engineers_thumb_engagement
+      Q: Where was Victor Hatherley taken for the night's work, and how much was he offered for it?
+      Cited: 04_engineers_thumb.txt
+      Expected: 04_engineers_thumb.txt
+      Facts matched: 2/2
+      Latency: 1665ms
+
+  ✓ q5_blue_carbuncle_release
+      Q: Why did Holmes let James Ryder go instead of handing him over to the police?
+      Cited: 03_blue_carbuncle.txt
+      Expected: 03_blue_carbuncle.txt
+      Facts matched: 2/2
+      Latency: 1811ms
+
+  Source-match: 3/3

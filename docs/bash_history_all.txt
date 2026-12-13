@@ -62,3 +62,11 @@ git ls-files | grep -E "^\.env$|^\.venv/"     # must print nothing: .env and .ve
 git config user.name "Nilakantheswar Patnaik"
 #1797191743
 git config user.email "n.patnaik61@gmail.com"
+#1797191753
+git add -A && git commit -m "Baseline: header off, k=3, strict grounding prompt"
+#1797191979
+python -c "import json,pathlib; t={p.name:p.read_text(encoding='utf-8').lower() for p in pathlib.Path('corpus').glob('*.txt')}; [print(q['id'], '|', f, '|', 'FOUND' if f.lower() in t[q['expected_source']] else 'NOT IN STORY') for q in map(json.loads, open('data/learner_questions.jsonl')) for f in q['expected_facts']]"
+#1797192026
+python mp2_rag.py validate
+#1797192050
+python mp2_rag.py validate > mp2_validation.txt     # save it for submission
